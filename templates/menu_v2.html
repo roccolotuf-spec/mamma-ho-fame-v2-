@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamma ho fame - Menù</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Contenitore centrale protetto, senza fronzoli ai bordi */
+        .container-generale {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Intestazione semplice per il Logo */
+        .header-sezione {
+            text-align: center;
+            padding: 30px 10px 15px 10px;
+        }
+        .header-sezione img {
+            max-width: 220px;
+            height: auto;
+            display: inline-block;
+        }
+
+        /* Barra categorie a scorrimento (un'unica riga fluida) */
+        .nav-categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 10px 5px;
+            margin-bottom: 25px;
+            scrollbar-width: none;
+        }
+        .nav-categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            background-color: #161616;
+            color: #ffffff;
+            border: 1px solid #2a2a2a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-btn:hover {
+            background-color: #ffb703;
+            color: #000000;
+            border-color: #ffb703;
+        }
+
+        /* Contenitore verticale dei Blocchi */
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Blocchi Categorie scuri e puliti */
+        .categoria-box {
+            background-color: #161616;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid #222;
+        }
+
+        .categoria-titolo {
+            color: #ffb703;
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Schede dei Piatti */
+        .piatto-card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid #2a2a2a;
+        }
+        .piatto-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .piatto-riga-alta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .piatto-nome {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .piatto-prezzo {
+            color: #ffb703;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .piatto-ingredienti {
+            color: #aaaaaa;
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+        /* Sezione Contatti e Social */
+        .footer-contatti {
+            background-color: #161616;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin: 40px auto 20px auto;
+            border: 1px solid #222;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .footer-titolo {
+            color: #ffb703;
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .contatto-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .contatto-item a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contatto-item a:hover {
+            color: #ffb703;
+        }
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-btn {
+            background-color: #1e1e1e;
+            color: #ffb703;
+            border: 1px solid #ffb703;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .social-btn:hover {
+            background-color: #ffb703;
+            color: #000000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #555555;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-generale">
+
+        <div class="header-sezione">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Mamma ho fame" style="max-width: 220px; height: auto; display: inline-block; filter: invert(1) hue-rotate(180deg) brightness(1.2);">
+        </div>
+
+        <div class="nav-categories">
+            {% for categoria in menu.keys() %}
+                <a href="#{{ categoria | replace(' ', '-') }}" class="nav-btn">{{ categoria }}</a>
+            {% endfor %}
+        </div> <div class="menu-container">
+            {% for categoria, piatti in menu.items() %}
+                {% if piatti %}
+                    <div id="{{ categoria | replace(' ', '-') }}" class="categoria-box">
+                        <h2 class="categoria-titolo">{{ categoria }}</h2>
+                        
+                        {% for piatto in piatti %}
+                            <div class="piatto-card">
+                                <div class="piatto-riga-alta">
+                                    <h3 class="piatto-nome">{{ piatto.nome }}</h3>
+                                    <span class="piatto-prezzo">€ {{ "%.2f"|format(piatto.prezzo) }}</span>
+                                </div>
+                                {% if piatto.ingredienti %}
+                                    <p class="piatto-ingredienti">{{ piatto.ingredienti }}</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div id="sezione-ruota" style="text-align: center; margin: 40px auto 20px auto; max-width: 400px; padding: 25px; background: linear-gradient(145deg, #1a1a1a, #111111); border-radius: 20px; border: 2px solid #ffb703; box-shadow: 0 8px 25px rgba(255,183,3,0.2);">
+            <h2 style="color: #ffb703; margin-top: 0; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">🍔 Gira il Panino! 🌟</h2>
+            <p style="color: #dddddd; font-size: 0.95rem; margin-bottom: 25px; font-weight: 500;">Vinci un premio reale da riscattare subito alla cassa!</p>
+            
+            <div style="position: relative; width: 260px; height: 260px; margin: 0 auto 25px auto;">
+                <div style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 28px solid #ffb703; z-index: 10; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));"></div>
+                <canvas id="canvas-ruota" width="260" height="260" style="border-radius: 50%; transition: transform 4.5s cubic-bezier(0.1, 0.8, 0.1, 1); box-shadow: 0 0 20px rgba(251,133,0,0.4);"></canvas>
+            </div>
+
+            <button id="btn-gira" onclick="giraLaRuota()" style="background: linear-gradient(90deg, #ffb703, #fb8500); color: #000000; border: none; padding: 14px 40px; border-radius: 30px; font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px rgba(251,133,0,0.4); transition: transform 0.2s;">TENTA LA FORTUNA</button>
+            
+            <div id="messaggio-vincita" style="margin-top: 22px; font-size: 1.3rem; font-weight: 800; color: #ffb703; min-height: 35px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);"></div>
+        </div>
+
+       <div class="footer-contatti">
+            <h3 class="footer-titolo">📍 Ci trovi qui</h3>
+            
+            <div class="contatto-item">
+                <span>🏠</span>
+                <a href="https://maps.google.com/?q=Piazza+della+Repubblica+1,+Spezzano+Albanese" target="_blank">
+                    Piazza della Repubblica 1, Spezzano Albanese
+                </a>
+            </div>
+            
+            <div class="contatto-item">
+                <span>📞</span>
+                <a href="tel:+393501273696">
+                    350 127 3696 (Prenotazioni & Delivery)
+                </a>
+            </div>
+
+            <h3 class="footer-titolo" style="margin-top: 25px; font-size: 1.1rem;">Seguici sui Social</h3>
+            <div class="social-container">
+                <a href="https://www.instagram.com/mammahofame2023?igsh=MW9rMzJjNTgzcWw5cA==" target="_blank" class="social-btn">📸 Instagram</a>
+                <a href="https://www.tiktok.com/@mammahofame2023?_r=1&_t=ZN-97JLkvrrCp4" target="_blank" class="social-btn">🎵 TikTok</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Mamma ho fame. Tutti i diritti riservati.</p>
+        </footer>
+    <script>
+        const premi = [
+            "Panino Gratis 🍔", 
+            "Riprova! ❌", 
+            "Bibita Gratis 🥤", 
+            "Riprova! ❌",
+            "Bibita Gratis 🥤",
+            "Riprova! ❌"
+        ];
+        
+        const colori = ["#ffb703", "#d62828", "#fb8500", "#d62828", "#ffb703", "#fb8500"];
+        
+        const canvas = document.getElementById('canvas-ruota');
+        const ctx = canvas.getContext('2d');
+        const spicchi = premi.length;
+        const angoloSpicchio = (2 * Math.PI) / spicchi;
+        let giaGirata = false;
+
+        function disegnaPanino() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const centro = canvas.width / 2;
+            
+            for (let i = 0; i < spicchi; i++) {
+                const angoloInizio = i * angoloSpicchio;
+                const angoloFine = angoloInizio + angoloSpicchio;
+                
+                ctx.beginPath();
+                ctx.moveTo(centro, centro);
+                ctx.arc(centro, centro, centro - 8, angoloInizio, angoloFine);
+                ctx.fillStyle = colori[i];
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "#111111";
+                ctx.stroke();
+                
+                ctx.save();
+                ctx.translate(centro, centro);
+                ctx.rotate(angoloInizio + angoloSpicchio / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                if (colori[i] === "#ffb703" || colori[i] === "#fb8500") {
+                    ctx.fillStyle = "#000000";
+                }
+                ctx.font = "bold 12px 'Segoe UI', sans-serif";
+                ctx.fillText(premi[i], centro - 25, 5);
+                ctx.restore();
+            }
+
+            ctx.beginPath();
+            ctx.arc(centro, centro, centro - 4, 0, 2 * Math.PI);
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = "#b57312"; 
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(centro, centro, 25, 0, 2 * Math.PI);
+            ctx.fillStyle = "#4a2c11"; 
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#ffb703";
+            ctx.stroke();
+            
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 10px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("MHF", centro, centro + 3);
+        }
+
+        function giraLaRuota() {
+            if (localStorage.getItem('ruota_girata') || giaGirata) {
+                document.getElementById('messaggio-vincita').innerText = "Hai già tentato la fortuna oggi! 🍔";
+                document.getElementById('messaggio-vincita').style.color = "#aaaaaa";
+                return;
+            }
+
+            giaGirata = true;
+            const btn = document.getElementById('btn-gira');
+            btn.disabled = true;
+            btn.style.background = "#444";
+            btn.style.color = "#888";
+            btn.style.boxShadow = "none";
+
+            const giriCompleti = 6 + Math.floor(Math.random() * 4);
+            const spicchioVincente = Math.floor(Math.random() * spicchi);
+            
+            const gradiFinali = (giriCompleti * 360) + (360 - (spicchioVincente * (360 / spicchi))) - 90;
+            
+            canvas.style.transform = `rotate(${gradiFinali}deg)`;
+
+            setTimeout(() => {
+                const premioVinto = premi[spicchioVincente];
+                const msg = document.getElementById('messaggio-vincita');
+                
+                if (premioVinto.includes("Riprova!")) {
+                    msg.innerText = "Peccato! Sarà per la prossima volta! 🥺";
+                    msg.style.color = "#aaaaaa";
+                    giaGirata = false;
+                    btn.disabled = false;
+                    btn.style.background = "linear-gradient(90deg, #ffb703, #fb8500)";
+                    btn.style.color = "#000000";
+                    btn.style.boxShadow = "0 4px 15px rgba(251,133,0,0.4)";
+                } else {
+                    msg.innerText = `🎉 MOSTRA ALLA CASSA: ${premioVinto}`;
+                    msg.style.color = "#ffb703";
+                    localStorage.setItem('ruota_girata', 'true');
+                }
+            }, 4500); 
+        }
+
+        disegnaPanino();
+    </script>
+</body>
+</html>
